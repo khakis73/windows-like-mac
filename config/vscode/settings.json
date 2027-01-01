@@ -1,0 +1,11 @@
+{
+  "terminal.integrated.profiles.osx": {
+    "Ubuntu Bash": {
+      "path": "/opt/homebrew/bin/bash",
+      "args": [
+        "--login"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "Ubuntu Bash"
+}

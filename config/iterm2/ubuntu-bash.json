@@ -1,0 +1,18 @@
+{
+  "Profiles": [
+    {
+      "Name": "Ubuntu Bash",
+      "Guid": "38F34540-9969-4C7A-955F-A7C1CCC45435",
+      "Custom Command": "Yes",
+      "Command": "/opt/homebrew/bin/bash --login",
+      "Custom Directory": "No",
+      "Terminal Type": "xterm-256color",
+      "Keyboard Map": {
+        "0x43-0x60000": {"Action": 25, "Text": "Copy\nCopy"},
+        "0x56-0x60000": {"Action": 25, "Text": "Paste\nPaste"},
+        "0xf729-0x0": {"Action": 10, "Text": "[H"},
+        "0xf72b-0x0": {"Action": 10, "Text": "[F"}
+      }
+    }
+  ]
+}

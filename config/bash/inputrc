@@ -1,0 +1,11 @@
+$if Bash
+set editing-mode emacs
+set show-all-if-ambiguous on
+set completion-ignore-case on
+"\e[H": beginning-of-line
+"\eOH": beginning-of-line
+"\e[1~": beginning-of-line
+"\e[F": end-of-line
+"\eOF": end-of-line
+"\e[4~": end-of-line
+$endif

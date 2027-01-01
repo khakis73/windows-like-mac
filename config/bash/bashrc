@@ -1,0 +1,64 @@
+# Leave system Bash and non-interactive scripts alone.
+[[ $- == *i* && ${BASH_VERSINFO[0]} -ge 5 ]] || return 0
+[[ ${_mac_setup_loaded-} != 1 ]] || return 0
+_mac_setup_loaded=1
+
+_mac_prepend() {
+    [[ -d "$1" ]] || return 0
+    local rest=":$PATH:"
+    rest=${rest//":$1:"/:}
+    rest=${rest#:}
+    PATH="$1:${rest%:}"
+}
+_mac_prepend /opt/homebrew/sbin
+_mac_prepend /opt/homebrew/bin
+for _pkg in gnu-tar gawk grep gnu-sed findutils coreutils; do
+    _mac_prepend "/opt/homebrew/opt/$_pkg/libexec/gnubin"
+done
+unset _pkg
+export PATH
+export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
+_mac_prepend "$PYENV_ROOT/bin"
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init - --no-rehash bash)"
+fi
+_mac_prepend "$HOME/.local/bin"
+unset -f _mac_prepend
+
+if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
+    source /opt/homebrew/etc/profile.d/bash_completion.sh
+fi
+if [[ -r /opt/homebrew/etc/bash_completion.d/git-prompt.sh ]]; then
+    source /opt/homebrew/etc/bash_completion.d/git-prompt.sh
+fi
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend checkwinsize
+_mac_history() {
+    local status=$?
+    if [[ -n ${HISTFILE-} ]]; then
+        history -a
+        history -n
+    fi
+    return "$status"
+}
+PROMPT_COMMAND+=(_mac_history)
+PS1='\[\e[01;32m\]\u@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]'
+if declare -F __git_ps1 >/dev/null; then
+    PS1+='$(__git_ps1 " (%s)")'
+fi
+PS1+='\$ '
+
+alias ls='ls --color=auto'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias grep='grep --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias gs='git status'
+alias gd='git diff'
+alias gl='git log --oneline --graph --decorate'
+alias c='clear'

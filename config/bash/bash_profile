@@ -1,0 +1,4 @@
+# Keep login and non-login interactive Bash sessions consistent.
+if [[ $- == *i* && -r "$HOME/.bashrc" ]]; then
+    source "$HOME/.bashrc"
+fi
